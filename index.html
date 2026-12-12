@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#070b14" />
+<title>ZixDownloader TikTok — Download Video TikTok Tanpa Watermark (HD & MP3)</title>
+<meta name="description" content="ZixDownloader TikTok: tempel tautan TikTok, unduh video tanpa watermark kualitas HD, video biasa, dan audio MP3. Salin deskripsi postingan dengan satu klik." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>
+/* Deteksi perangkat: layar sempit atau layar sentuh kecil = mobile, selain itu = laptop/desktop */
+(function(){
+  var q = window.matchMedia("(max-width: 820px), (hover: none) and (pointer: coarse) and (max-width: 1100px)");
+  function apply(){ document.documentElement.setAttribute("data-device", q.matches ? "mobile" : "desktop"); }
+  apply();
+  if(q.addEventListener) q.addEventListener("change", apply); else q.addListener(apply);
+})();
+</script>
+<style>
+  :root{
+    --bg:#070b14;
+    --bg2:#0b1222;
+    --panel:#0f1830;
+    --panel2:#16223f;
+    --line:#233356;
+    --text:#e9effc;
+    --muted:#96a5c6;
+    --faint:#6c7d9f;
+    --cyan:#25f4ee;
+    --pink:#fe2c55;
+    --violet:#7a5cff;
+    --ok:#2ed573;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(600px 380px at 12% -5%, rgba(254,44,85,.16), transparent 60%),
+      radial-gradient(640px 420px at 88% 8%, rgba(37,244,238,.13), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(122,92,255,.14), transparent 62%),
+      var(--bg);
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input{font-family:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(7,11,20,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{
+    width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--cyan) 0%,var(--violet) 55%,var(--pink) 100%);
+    box-shadow:0 8px 24px rgba(254,44,85,.35);
+  }
+  .logo svg{width:22px;height:22px}
+  .brand-name{font-weight:800;font-size:18px;letter-spacing:.2px}
+  .brand-name .zix{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand-sub{font-size:11px;color:var(--muted);display:block;font-weight:500;letter-spacing:.6px;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:600;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-badge{font-size:11px;background:rgba(37,244,238,.12);color:var(--cyan);padding:5px 11px;border-radius:999px;font-weight:700;border:1px solid rgba(37,244,238,.25)}
+  @media(max-width:720px){.nav-links a:not(.nav-badge){display:none}}
+
+  /* ===== Hero ===== */
+  .hero{padding:64px 0 26px;text-align:center}
+  .hero .tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--cyan);
+    background:rgba(37,244,238,.09);border:1px solid rgba(37,244,238,.25);
+    padding:7px 16px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(28px,5vw,46px);font-weight:800;line-height:1.18;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan) 0%,#7a8cff 45%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{color:var(--muted);font-size:16px;max-width:620px;margin:18px auto 0;line-height:1.65}
+
+  /* ===== Download box ===== */
+  .dl-box{
+    max-width:820px;margin:34px auto 0;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .dl-input-row{display:flex;gap:12px;flex-wrap:wrap}
+  .dl-input-wrap{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+  .dl-input-wrap svg{width:19px;height:19px;flex:none;color:var(--faint)}
+  .dl-input-wrap input{
+    flex:1;background:transparent;border:none;outline:none;color:var(--text);
+    font-size:15px;padding:15px 4px;height:52px;
+  }
+  .dl-input-wrap input::placeholder{color:var(--faint)}
+  .btn{
+    height:52px;padding:0 26px;border-radius:14px;font-weight:700;font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,box-shadow .2s,opacity .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),#ff6a8c);color:#fff;box-shadow:0 12px 30px rgba(254,44,85,.38)}
+  .btn-primary:hover{box-shadow:0 16px 36px rgba(254,44,85,.5)}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed}
+  .btn-ghost{background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+  .btn-ghost:hover{color:var(--text)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .chip{font-size:13px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:7px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+  .chip:nth-child(2) .dot{background:var(--pink)}
+  .chip:nth-child(3) .dot{background:var(--violet)}
+  .chip:nth-child(4) .dot{background:var(--ok)}
+
+  .status{margin-top:18px;display:none}
+  .status.show{display:block}
+  .status-inner{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--muted);font-size:14px}
+  .spinner{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .error-box{
+    display:none;margin-top:18px;background:rgba(254,44,85,.09);border:1px solid rgba(254,44,85,.35);
+    border-radius:14px;padding:15px 18px;color:#ffb3c2;font-size:14px;line-height:1.6;
+  }
+  .error-box.show{display:block}
+  .error-box b{color:#ffd3dc}
+  .error-box ul{margin:8px 0 0 18px}
+
+  /* ===== Result card ===== */
+  .result{display:none;max-width:820px;margin:26px auto 0}
+  .result.show{display:block;animation:rise .45s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .result-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;grid-template-columns:300px 1fr;gap:24px}
+  @media(max-width:760px){.result-card{grid-template-columns:1fr}}
+  .preview{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/12;max-height:460px}
+  .preview img.cover{width:100%;height:100%;object-fit:cover;display:block}
+  .preview video{width:100%;height:100%;object-fit:contain;display:none;background:#000}
+  .preview.has-video video{display:block}
+  .preview.has-video img.cover{display:none}
+  .dur-badge{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px}
+  .r-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .r-author{display:flex;align-items:center;gap:12px}
+  .r-author img.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+  .r-author .a-name{font-weight:700;font-size:15px;display:block}
+  .r-author .a-user{color:var(--muted);font-size:13px;display:block}
+  .r-desc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .r-desc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .r-desc-head span.lbl{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--faint)}
+  .copy-btn{background:rgba(37,244,238,.1);color:var(--cyan);border:1px solid rgba(37,244,238,.3);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;transition:background .2s}
+  .copy-btn:hover{background:rgba(37,244,238,.18)}
+  .copy-btn.copied{background:rgba(46,213,115,.14);color:var(--ok);border-color:rgba(46,213,115,.35)}
+  .r-desc p{font-size:14px;color:var(--text);line-height:1.6;word-break:break-word;max-height:120px;overflow-y:auto}
+  .r-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  .r-stats span{display:inline-flex;align-items:center;gap:7px}
+  .r-stats svg{width:15px;height:15px;color:var(--faint)}
+  .dl-options{display:grid;grid-template-columns:1fr;gap:11px;margin-top:4px}
+  .r-media{min-width:0;display:flex;flex-direction:column}
+  .r-type{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1.2px;padding:6px 13px;border-radius:999px;text-transform:uppercase;margin-bottom:2px}
+  .r-type.video{background:rgba(37,244,238,.12);color:var(--cyan);border:1px solid rgba(37,244,238,.28)}
+  .r-type.photo{background:rgba(254,44,85,.12);color:var(--pink);border:1px solid rgba(254,44,85,.3)}
+  .preview img#rPhoto{width:100%;height:100%;object-fit:contain;display:none;background:#04070d}
+  .preview.has-photo img#rPhoto{display:block}
+  .preview.has-photo img.cover,.preview.has-photo video{display:none}
+  .thumbs{display:none;gap:9px;margin-top:12px;flex-wrap:wrap}
+  .thumbs.show{display:flex}
+  .thumb{width:54px;height:68px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;opacity:.65;transition:opacity .15s,border-color .15s}
+  .thumb:hover{opacity:1}
+  .thumb.active{border-color:var(--cyan);opacity:1}
+  .dl-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:15px;border:1px solid var(--line);background:var(--bg2);transition:border-color .2s,transform .15s}
+  .dl-opt:hover{transform:translateY(-2px)}
+  .dl-opt .ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .dl-opt .ic svg{width:21px;height:21px}
+  .ic.hd{background:rgba(254,44,85,.14);color:var(--pink)}
+  .ic.vid{background:rgba(37,244,238,.13);color:var(--cyan)}
+  .ic.mp3{background:rgba(122,92,255,.15);color:#a794ff}
+  .dl-opt .txt{flex:1;min-width:0}
+  .dl-opt .t{font-weight:700;font-size:14.5px;display:block}
+  .dl-opt .d{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+  .dl-opt .go{height:38px;padding:0 18px;border-radius:11px;font-weight:700;font-size:13px;white-space:nowrap}
+  .go.hd{background:linear-gradient(135deg,var(--pink),#ff6a8c);color:#fff}
+  .go.vid{background:rgba(37,244,238,.12);color:var(--cyan);border:1px solid rgba(37,244,238,.3)}
+  .go.mp3{background:rgba(122,92,255,.16);color:#b3a3ff;border:1px solid rgba(122,92,255,.32)}
+
+  /* history */
+  .history{max-width:820px;margin:22px auto 0;display:none}
+  .history.show{display:block}
+  .history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .history-head span{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+  .history-head button{background:none;color:var(--faint);font-size:12.5px;font-weight:600}
+  .history-head button:hover{color:var(--pink)}
+  .hist-list{display:flex;flex-direction:column;gap:8px}
+  .hist-item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 15px;cursor:pointer;transition:border-color .2s}
+  .hist-item:hover{border-color:var(--cyan)}
+  .hist-item svg{width:16px;height:16px;color:var(--faint);flex:none}
+  .hist-item .h-title{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  .hist-item .h-time{font-size:11.5px;color:var(--faint);flex:none}
+
+  /* ===== Sections ===== */
+  section.block{padding:54px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(22px,3.4vw,32px);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:15px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid-4{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:#334879}
+  .card .ci{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card .ci svg{width:24px;height:24px}
+  .ci.c1{background:rgba(37,244,238,.12);color:var(--cyan)}
+  .ci.c2{background:rgba(254,44,85,.13);color:var(--pink)}
+  .ci.c3{background:rgba(122,92,255,.14);color:#a794ff}
+  .ci.c4{background:rgba(46,213,115,.13);color:var(--ok)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+  .card p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative}
+  .step .num{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06121f;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:16px}
+  .step h3{font-size:16px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+  summary{cursor:pointer;font-weight:600;font-size:15px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--cyan);font-weight:400;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);font-size:14px;line-height:1.7;padding:0 0 18px}
+
+  /* CTA banner */
+  .cta{background:linear-gradient(135deg,rgba(254,44,85,.16),rgba(37,244,238,.12));border:1px solid var(--line);border-radius:24px;padding:38px 30px;text-align:center;margin:20px 0}
+  .cta h2{font-size:clamp(20px,3vw,28px);font-weight:800;margin-bottom:12px}
+  .cta p{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 40px;margin-top:30px;color:var(--faint);font-size:13px}
+  .foot{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+  footer .disclaimer{max-width:640px;line-height:1.7}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+    background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    padding:12px 22px;border-radius:13px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.5);
+    display:flex;align-items:center;gap:10px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+  /* ===== Opening splash animation ===== */
+  .splash{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(620px 380px at 20% 15%, rgba(254,44,85,.18), transparent 60%),
+      radial-gradient(660px 420px at 82% 30%, rgba(37,244,238,.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(122,92,255,.16), transparent 62%),
+      var(--bg);
+    transition:opacity .55s ease,visibility .55s ease;
+  }
+  .splash.done{opacity:0;visibility:hidden;pointer-events:none}
+  .splash-inner{text-align:center;padding:24px}
+  .splash-logo{
+    width:76px;height:76px;border-radius:22px;margin:0 auto 20px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));
+    animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both,pulse 2.2s ease-in-out .8s infinite;
+  }
+  .splash-logo svg{width:40px;height:40px}
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes pulse{0%,100%{box-shadow:0 18px 50px rgba(254,44,85,.42)}50%{box-shadow:0 18px 62px rgba(37,244,238,.55)}}
+  .splash-title{font-size:34px;font-weight:800;letter-spacing:-.3px;animation:rise .7s .25s both}
+  .splash-title .zix{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .splash-sub{color:var(--muted);font-size:13.5px;font-weight:500;letter-spacing:.5px;margin-top:8px;animation:rise .7s .45s both}
+  .splash-bar{width:220px;height:4px;border-radius:99px;background:var(--line);margin:22px auto 14px;overflow:hidden}
+  .splash-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));animation:loadbar 1.7s .2s ease forwards}
+  @keyframes loadbar{to{width:100%}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .splash-credit{font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:var(--faint);text-transform:uppercase;animation:rise .7s .75s both}
+  .splash-credit b{color:var(--cyan)}
+
+  /* ===== Watermark credit chip ===== */
+  .credit-chip{
+    position:fixed;right:14px;bottom:14px;z-index:45;
+    font-size:11px;font-weight:700;letter-spacing:.8px;color:#c6d3ee;
+    background:rgba(15,24,48,.72);border:1px solid rgba(37,244,238,.25);
+    padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);
+    box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:.88;
+  }
+  .credit-chip b{color:var(--cyan)}
+  @media(max-width:560px){.credit-chip{font-size:10px;padding:6px 10px;right:10px;bottom:10px}}
+
+  /* ===== Poster section ===== */
+  .poster-sec{padding:48px 0 8px}
+  .poster-grid{display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:34px;align-items:center}
+  @media(max-width:820px){.poster-grid{grid-template-columns:1fr}}
+  .poster-frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px rgba(0,0,0,.5);transform:rotate(-1.5deg);transition:transform .3s ease}
+  .poster-frame:hover{transform:rotate(0)}
+  .poster-frame img{width:100%;display:block}
+  .poster-copy h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
+  .poster-copy p{color:var(--muted);line-height:1.7;font-size:15px;margin-bottom:16px}
+  .poster-copy ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .poster-copy li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.5}
+  .poster-copy li::before{content:"✦";color:var(--cyan)}
+  /* ===== Tampilan adaptif (laptop / mobile) ===== */
+  .wrap.nav{padding-left:20px;padding-right:20px}
+  .wrap.hero{padding-left:20px;padding-right:20px}
+  section[id],main[id]{scroll-margin-top:76px}
+  .tabbar{display:none}
+  .dl-opt{width:100%;color:var(--text);text-align:left}
+  .dl-opt .go{display:inline-flex;align-items:center;justify-content:center}
+
+  /* ----- Laptop / desktop ----- */
+  html[data-device="desktop"] .wrap{max-width:1160px}
+  html[data-device="desktop"] .nav-links{gap:6px}
+  html[data-device="desktop"] .nav-links a:not(.nav-badge){padding:9px 16px;border-radius:11px;transition:color .2s,background .2s}
+  html[data-device="desktop"] .nav-links a:not(.nav-badge):hover{background:rgba(255,255,255,.05)}
+  html[data-device="desktop"] .nav-links a.active{color:var(--cyan);background:rgba(37,244,238,.1)}
+  html[data-device="desktop"] .nav-badge{margin-left:14px}
+  html[data-device="desktop"] .dl-box,
+  html[data-device="desktop"] .history{max-width:900px}
+  html[data-device="desktop"] .result{max-width:940px}
+  html[data-device="desktop"] .dl-input-wrap{flex-basis:100%}
+  html[data-device="desktop"] .dl-input-row .btn{flex:1}
+  html[data-device="desktop"] .dl-input-row .btn-ghost{flex:0 0 160px}
+  @media(min-width:1100px){
+    html[data-device="desktop"] .dl-input-row{flex-wrap:nowrap}
+    html[data-device="desktop"] .dl-input-wrap{flex:1}
+    html[data-device="desktop"] .dl-input-row .btn,
+    html[data-device="desktop"] .dl-input-row .btn-ghost{flex:none}
+  }
+
+  /* ----- Mobile / HP ----- */
+  html[data-device="mobile"] body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  html[data-device="mobile"] .wrap{padding-left:14px;padding-right:14px}
+  html[data-device="mobile"] .nav{padding-top:11px;padding-bottom:11px;justify-content:flex-start}
+  html[data-device="mobile"] .nav-links{display:none}
+  html[data-device="mobile"] header .logo{width:36px;height:36px}
+  html[data-device="mobile"] header .brand-name{font-size:16px}
+  html[data-device="mobile"] .brand-sub{font-size:10px}
+  html[data-device="mobile"] section[id],
+  html[data-device="mobile"] main[id]{scroll-margin-top:66px}
+
+  html[data-device="mobile"] .hero{padding-top:28px;padding-bottom:12px}
+  html[data-device="mobile"] .hero .tag{font-size:11.5px;padding:6px 12px;margin-bottom:16px}
+  html[data-device="mobile"] .hero h1{font-size:clamp(25px,7.6vw,38px)}
+  html[data-device="mobile"] .hero h1 br{display:none}
+  html[data-device="mobile"] .hero p.sub{font-size:14px;margin-top:12px}
+
+  html[data-device="mobile"] .dl-box{margin-top:22px;padding:14px;border-radius:20px}
+  html[data-device="mobile"] .dl-input-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+  html[data-device="mobile"] .dl-input-wrap{grid-column:1 / -1;min-width:0}
+  html[data-device="mobile"] .dl-input-wrap input{min-width:0;width:100%;font-size:16px;text-overflow:ellipsis}
+  html[data-device="mobile"] .btn{padding:0 14px;font-size:14px}
+  html[data-device="mobile"] .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  html[data-device="mobile"] .chip{font-size:12px;padding:7px 11px}
+
+  html[data-device="mobile"] .result{margin-top:16px}
+  html[data-device="mobile"] .result-card{grid-template-columns:1fr;padding:14px;gap:16px;border-radius:20px}
+  html[data-device="mobile"] .preview{aspect-ratio:auto;height:min(62vh,440px)}
+  html[data-device="mobile"] .thumbs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  html[data-device="mobile"] .thumb{flex:none}
+  html[data-device="mobile"] .dl-opt{flex-wrap:wrap;gap:12px;padding:13px;text-align:left}
+  html[data-device="mobile"] .dl-opt:hover{transform:none}
+  html[data-device="mobile"] .dl-opt .txt{flex:1 1 0}
+  html[data-device="mobile"] .dl-opt .go{flex:1 0 100%;display:flex;align-items:center;justify-content:center;height:42px}
+
+  html[data-device="mobile"] .poster-sec{padding-top:28px}
+  html[data-device="mobile"] .poster-grid{grid-template-columns:1fr;gap:22px}
+  html[data-device="mobile"] .poster-frame{width:100%;max-width:330px;margin:0 auto;transform:none}
+  html[data-device="mobile"] section.block{padding:36px 0}
+  html[data-device="mobile"] .sec-head{margin-bottom:22px}
+  html[data-device="mobile"] .sec-head p{font-size:13.5px}
+  html[data-device="mobile"] .grid-4{grid-template-columns:1fr 1fr;gap:10px}
+  html[data-device="mobile"] .card{padding:15px;border-radius:16px}
+  html[data-device="mobile"] .card:hover{transform:none}
+  html[data-device="mobile"] .card .ci{width:40px;height:40px;margin-bottom:11px}
+  html[data-device="mobile"] .card h3{font-size:14px}
+  html[data-device="mobile"] .card p{font-size:12.5px}
+  html[data-device="mobile"] .steps{grid-template-columns:1fr;gap:10px}
+  html[data-device="mobile"] .step{padding:18px}
+  html[data-device="mobile"] .cta{padding:28px 18px}
+
+  html[data-device="mobile"] .credit-chip{
+    top:calc(13px + env(safe-area-inset-top));bottom:auto;right:12px;z-index:55;
+    max-width:152px;text-align:right;line-height:1.45;font-size:8.5px;padding:4px 9px;border-radius:10px;box-shadow:none;
+  }
+  html[data-device="mobile"] .splash{z-index:200}
+  html[data-device="mobile"] .toast{bottom:calc(88px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 28px)}
+
+  /* Bilah tab bawah khusus HP */
+  html[data-device="mobile"] .tabbar{
+    display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(11,18,34,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  }
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0;border-radius:12px;color:var(--faint);font-size:11px;font-weight:700;-webkit-tap-highlight-color:transparent}
+  .tabbar a svg{width:21px;height:21px}
+  .tabbar a.active{color:var(--cyan);background:rgba(37,244,238,.1)}
+</style>
+</head>
+<body>
+
+<!-- ===== Opening splash animation ===== -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.8v3c-1.5 0-2.9-.4-4.1-1.2v6.3c0 4.6-3.2 7.1-6.6 7.1-3 0-5.6-2.3-5.6-5.4 0-3.3 2.8-5.7 6.2-5.4v3.1c-1.6-.3-3 .8-3 2.3 0 1.5 1.2 2.5 2.6 2.5 1.8 0 3.2-1.3 3.2-3.6V3h3.4z" fill="#06121f"/></svg>
+    </div>
+    <div class="splash-title"><span class="zix">Zix</span>Downloader</div>
+    <div class="splash-sub">TikTok Toolkit · No Watermark · HD · MP3</div>
+    <div class="splash-bar"><span></span></div>
+    <div class="splash-credit">by <b>ZIURIXY</b> X <b>HANZZY</b> Coding Program</div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.8v3c-1.5 0-2.9-.4-4.1-1.2v6.3c0 4.6-3.2 7.1-6.6 7.1-3 0-5.6-2.3-5.6-5.4 0-3.3 2.8-5.7 6.2-5.4v3.1c-1.6-.3-3 .8-3 2.3 0 1.5 1.2 2.5 2.6 2.5 1.8 0 3.2-1.3 3.2-3.6V3h3.4z" fill="#06121f"/></svg>
+      </span>
+      <span>
+        <span class="brand-name"><span class="zix">Zix</span>Downloader</span>
+        <span class="brand-sub">TikTok Toolkit</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-badge" href="#top">Gratis · Tanpa Watermark</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <div class="wrap hero">
+    <span class="tag">⚡ Proses cepat · Tanpa login · Tanpa watermark</span>
+    <h1>Download Video TikTok <span class="grad">Tanpa Watermark</span> <br />Kualitas HD &amp; MP3</h1>
+    <p class="sub">Tempel tautan postingan TikTok, lalu unduh video tanpa watermark, versi HD, atau ekstrak audio MP3. Deskripsi postingan bisa disalin satu klik.</p>
+
+    <!-- Download box -->
+    <div class="dl-box">
+      <div class="dl-input-row">
+        <div class="dl-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+          <input id="urlInput" type="text" inputmode="url" placeholder="Tempel tautan TikTok di sini… contoh: https://www.tiktok.com/@user/video/7300000000000000000" />
+        </div>
+        <button class="btn btn-ghost" id="pasteBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <span>Tempel</span>
+        </button>
+        <button class="btn btn-primary" id="downloadBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span id="btnLabel">Proses Sekarang</span>
+        </button>
+      </div>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span><span>Tanpa watermark</span></span>
+        <span class="chip"><span class="dot"></span><span>Video HD</span></span>
+        <span class="chip"><span class="dot"></span><span>Ekstrak MP3</span></span>
+        <span class="chip"><span class="dot"></span><span>Salin deskripsi</span></span>
+      </div>
+
+      <div class="status" id="statusBox">
+        <div class="status-inner">
+          <div class="spinner"></div>
+          <span id="statusText">Menghubungkan ke server…</span>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox">
+        <b>Gagal memproses tautan.</b>
+        <span id="errorMsg"></span>
+        <ul>
+          <li>Pastikan tautan TikTok lengkap dan bisa dibuka (mis. tiktok.com/@user/video/… atau vm.tiktok.com/…).</li>
+          <li>Coba salin ulang tautan dari tombol <b>Bagikan → Salin tautan</b> di aplikasi TikTok.</li>
+          <li>Video mungkin privat, dihapus, atau sedang tidak tersedia di server.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history" id="historyBox">
+      <div class="history-head">
+        <span>Riwayat singkat di perangkat ini</span>
+        <button type="button" id="clearHistory">Hapus</button>
+      </div>
+      <div class="hist-list" id="histList"></div>
+    </div>
+  </div>
+
+  <!-- ===== Poster ===== -->
+  <section class="poster-sec">
+    <div class="wrap poster-grid">
+      <div class="poster-frame">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fjngbnv8VoMLv2xmNc1lLVeYgsg" alt="Poster ZixDownloader TikTok — download video tanpa watermark, HD dan MP3, oleh ZIURIXY X HANZZY Coding Program" />
+      </div>
+      <div class="poster-copy">
+        <h2>Poster Resmi ZixDownloader TikTok</h2>
+        <p>Satu tautan TikTok, tiga format keluaran: video HD, MP4 tanpa watermark, dan audio MP3. Poster ini memvisualkan alat unduh yang ringan, gratis, dan tanpa login.</p>
+        <ul>
+          <li><span>Video bersih tanpa watermark siap dibagikan</span></li>
+          <li><span>Pilihan resolusi HD dan MP4 ukuran ringan</span></li>
+          <li><span>Ekstraksi audio MP3 dari postingan favorit</span></li>
+          <li><span>Kredit desain dan program: ZIURIXY X HANZZY Coding Program</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="block" id="fitur">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Semua yang Kamu Butuhkan</h2>
+        <p>Empat fitur utama ZixDownloader untuk mengelola konten TikTok favoritmu.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="ci c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="m8 7-4 5 4 5"/><path d="m16 7 4 5-4 5"/></svg></div>
+          <h3>Video Tanpa Watermark</h3>
+          <p>Unduh video TikTok bersih tanpa logo dan username, siap dibagikan ulang atau disimpan ke galeri.</p>
+        </div>
+        <div class="card">
+          <div class="ci c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2"/><path d="M4 19V5"/><path d="M20 19V5"/><rect x="7" y="9" width="10" height="6" rx="1.5"/></svg></div>
+          <h3>Kualitas HD</h3>
+          <p>Pilihan unduhan resolusi tinggi (HD) bila video sumber mendukung, visual tetap tajam saat diputar.</p>
+        </div>
+        <div class="card">
+          <div class="ci c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+          <h3>Ekstrak MP3</h3>
+          <p>Ambil audio lagu atau suara dari video sebagai file MP3 untuk didengarkan kapan saja.</p>
+        </div>
+        <div class="card">
+          <div class="ci c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div>
+          <h3>Salin Deskripsi</h3>
+          <p>Tekan satu tombol untuk menyalin caption, hashtag, dan teks deskripsi postingan ke clipboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Steps ===== -->
+  <section class="block" id="cara">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cara Kerja, Tiga Langkah</h2>
+        <p>Tanpa instal aplikasi, tanpa pendaftaran akun.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Salin Tautan TikTok</h3>
+          <p>Buka video di aplikasi TikTok atau web, ketuk <b>Bagikan</b> lalu <b>Salin tautan</b>. Format vm.tiktok.com/… maupun tiktok.com/@user/video/… tetap didukung.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Tempel &amp; Proses</h3>
+          <p>Tempel tautan ke kotak di atas dan klik <b>Proses Sekarang</b>. ZixDownloader mengambil data postingan beserta pratinjau videonya.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Pilih Format &amp; Simpan</h3>
+          <p>Unduh video HD, video tanpa watermark, atau audio MP3. Gunakan tombol salin untuk menyalin deskripsi caption-nya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Result (rendered) ===== -->
+  <section class="wrap">
+    <div class="result" id="resultCard">
+      <div class="result-card">
+        <div class="r-media">
+          <div class="preview" id="previewBox">
+            <img class="cover" id="rCover" alt="Pratinjau sampul video" />
+            <img id="rPhoto" alt="Foto postingan TikTok" />
+            <video id="rVideo" controls playsinline preload="metadata"></video>
+            <span class="dur-badge" id="rDuration"></span>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="r-body">
+          <span class="r-type video" id="rTypeBadge">Video</span>
+          <div class="r-author">
+            <img class="avatar" id="rAvatar" alt="Avatar pembuat" onerror="this.style.display='none'" />
+            <div>
+              <span class="a-name" id="rAuthorName">—</span>
+              <span class="a-user" id="rAuthorUser">—</span>
+            </div>
+          </div>
+
+          <div class="r-desc">
+            <div class="r-desc-head">
+              <span class="lbl">Deskripsi Postingan</span>
+              <button class="copy-btn" id="copyBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span id="copyLabel">Salin Deskripsi</span>
+              </button>
+            </div>
+            <p id="rDesc"></p>
+          </div>
+
+          <div class="r-stats" id="rStats"></div>
+
+          <div class="dl-options" id="vidOptions">
+            <button class="dl-opt" id="btnHD" type="button">
+              <span class="ic hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h4v8H4zM10 8h4v8h-4zM16 9l4 3-4 3z"/></svg></span>
+              <span class="txt"><span class="t">Download Video HD</span><span class="d">Resolusi tinggi bila tersedia · tanpa watermark · nama: ZixDownloader_…_HD.mp4</span></span>
+              <span class="go hd">Unduh HD</span>
+            </button>
+            <button class="dl-opt" id="btnVideo" type="button">
+              <span class="ic vid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+              <span class="txt"><span class="t">Download Video Biasa</span><span class="d">MP4 tanpa watermark · ukuran ringan · nama: ZixDownloader_….mp4</span></span>
+              <span class="go vid">Unduh MP4</span>
+            </button>
+            <button class="dl-opt" id="btnMP3" type="button">
+              <span class="ic mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+              <span class="txt"><span class="t">Download MP3 (Audio)</span><span class="d">Ekstrak suara / musik · nama: ZixDownloader_….mp3</span></span>
+              <span class="go mp3">Unduh MP3</span>
+            </button>
+          </div>
+
+          <div class="dl-options" id="imgOptions" style="display:none">
+            <button class="dl-opt" id="btnImgAll" type="button">
+              <span class="ic hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-4 4-3-3-4 4"/></svg></span>
+              <span class="txt"><span class="t">Download Semua Foto (JPG)</span><span class="d">Seluruh foto dalam postingan · nama: ZixDownloader_…_Foto1.jpg dst.</span></span>
+              <span class="go hd">Unduh Semua</span>
+            </button>
+            <button class="dl-opt" id="btnImgOne" type="button">
+              <span class="ic vid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-4 4-3-3-4 4"/></svg></span>
+              <span class="txt"><span class="t">Download Foto Ini</span><span class="d">Foto yang sedang tampil di pratinjau · JPG resolusi asli</span></span>
+              <span class="go vid">Unduh Foto</span>
+            </button>
+            <button class="dl-opt" id="btnMP3Img" type="button">
+              <span class="ic mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+              <span class="txt"><span class="t">Download MP3 (Audio Slideshow)</span><span class="d">Musik pendukung foto bila tersedia · nama: ZixDownloader_….mp3</span></span>
+              <span class="go mp3">Unduh MP3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pertanyaan yang Sering Ditanya</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Apakah video hasil unduhan bebas watermark?</summary>
+          <p>Ya, tombol <b>Download Video Biasa</b> dan <b>Download Video HD</b> mengambil versi tanpa watermark TikTok, selama video sumber publik dan server pengunduh menyediakan filenya.</p>
+        </details>
+        <details>
+          <summary>Format apa saja yang bisa diunduh?</summary>
+          <p>Tiga format utama: video HD (MP4 kualitas tinggi), video biasa (MP4 tanpa watermark, ukuran lebih kecil), dan audio MP3 untuk musik atau suara dari video.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara membedakan unduhan video dan foto?</summary>
+          <p>Sistem mendeteksi otomatis: postingan video menampilkan tombol MP4/HD/MP3, sedangkan postingan foto atau slideshow berubah menjadi tombol unduh JPG — satu foto yang tampil atau semua foto sekaligus — lengkap dengan galeri thumbnail untuk berpindah antar foto.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara menyalin deskripsi postingan?</summary>
+          <p>Setelah tautan diproses, kartu hasil menampilkan caption/deskripsi. Klik tombol <b>Salin Deskripsi</b> dan teks akan langsung tersalin ke clipboard, siap ditempel di mana saja.</p>
+        </details>
+        <details>
+          <summary>Apakah perlu login atau berbayar?</summary>
+          <p>Tidak. ZixDownloader tidak meminta akun TikTok dan tidak ada biaya. Pengunduhan bergantung pada ketersediaan server publik pemroses tautan, jadi sesekali video tertentu mungkin belum bisa diakses.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="wrap">
+    <div class="cta">
+      <h2>Siap menyimpan video TikTok favoritmu?</h2>
+      <p>Tempel tautan sekarang — hasilkan video HD, MP4 tanpa watermark, atau MP3 dalam hitungan detik.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('urlInput').focus()" type="button">
+        <span>Tempel Tautan Sekarang</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand" style="justify-content:center">
+      <span class="logo" style="width:34px;height:34px;border-radius:10px">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.8v3c-1.5 0-2.9-.4-4.1-1.2v6.3c0 4.6-3.2 7.1-6.6 7.1-3 0-5.6-2.3-5.6-5.4 0-3.3 2.8-5.7 6.2-5.4v3.1c-1.6-.3-3 .8-3 2.3 0 1.5 1.2 2.5 2.6 2.5 1.8 0 3.2-1.3 3.2-3.6V3h3.4z" fill="#06121f"/></svg>
+      </span>
+      <span class="brand-name"><span class="zix">Zix</span>Downloader</span>
+    </div>
+    <p class="disclaimer">ZixDownloader adalah alat bantu pengunduh pihak ketiga dan tidak berafiliasi dengan TikTok / ByteDance. Hormati hak cipta pemilik konten: unduh hanya untuk penggunaan pribadi dan jangan klaim ulang karya orang lain sebagai milikmu. Konten privat tidak dapat diproses.</p>
+    <p>© 2026 ZixDownloader TikTok · by <b>ZIURIXY X HANZZY CODING PROGRAM</b> · Dibuat untuk memudahkan pengunduhan konten publik.</p>
+  </div>
+</footer>
+
+<!-- ===== Bilah tab bawah (HP) ===== -->
+<nav class="tabbar" aria-label="Navigasi utama">
+  <a href="#top" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>Unduh</span></a>
+  <a href="#fitur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Fitur</span></a>
+  <a href="#cara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Cara Kerja</span></a>
+  <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span>FAQ</span></a>
+</nav>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastText"></span></div>
+
+<!-- ===== Persistent watermark credit ===== -->
+<div class="credit-chip">by <b>ZIURIXY</b> X <b>HANZZY</b> CODING PROGRAM</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://www.tikwm.com/api/";
+  var LS_KEY = "zix_history_v1";
+
+  var el = {
+    input: document.getElementById("urlInput"),
+    paste: document.getElementById("pasteBtn"),
+    btn: document.getElementById("downloadBtn"),
+    btnLabel: document.getElementById("btnLabel"),
+    status: document.getElementById("statusBox"),
+    statusText: document.getElementById("statusText"),
+    error: document.getElementById("errorBox"),
+    errorMsg: document.getElementById("errorMsg"),
+    result: document.getElementById("resultCard"),
+    preview: document.getElementById("previewBox"),
+    cover: document.getElementById("rCover"),
+    video: document.getElementById("rVideo"),
+    duration: document.getElementById("rDuration"),
+    avatar: document.getElementById("rAvatar"),
+    authorName: document.getElementById("rAuthorName"),
+    authorUser: document.getElementById("rAuthorUser"),
+    desc: document.getElementById("rDesc"),
+    copyBtn: document.getElementById("copyBtn"),
+    copyLabel: document.getElementById("copyLabel"),
+    stats: document.getElementById("rStats"),
+    btnHD: document.getElementById("btnHD"),
+    btnVideo: document.getElementById("btnVideo"),
+    btnMP3: document.getElementById("btnMP3"),
+    photo: document.getElementById("rPhoto"),
+    thumbs: document.getElementById("thumbs"),
+    typeBadge: document.getElementById("rTypeBadge"),
+    vidOptions: document.getElementById("vidOptions"),
+    imgOptions: document.getElementById("imgOptions"),
+    btnImgAll: document.getElementById("btnImgAll"),
+    btnImgOne: document.getElementById("btnImgOne"),
+    btnMP3Img: document.getElementById("btnMP3Img"),
+    historyBox: document.getElementById("historyBox"),
+    histList: document.getElementById("histList"),
+    clearHistory: document.getElementById("clearHistory"),
+    toast: document.getElementById("toast"),
+    toastText: document.getElementById("toastText")
+  };
+
+  var current = null;
+  var busy = false;
+
+  /* ---------- Helpers ---------- */
+  function showToast(msg){
+    el.toastText.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ el.toast.classList.remove("show"); }, 2200);
+  }
+
+  function fmt(n){
+    if(!n && n !== 0) return "0";
+    n = Number(n);
+    if(n >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,"") + "B";
+    if(n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"") + "M";
+    if(n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"") + "K";
+    return String(n);
+  }
+
+  function fmtDuration(sec){
+    sec = Number(sec) || 0;
+    var m = Math.floor(sec/60), s = Math.floor(sec%60);
+    return (m>0 ? m + ":" : "0:") + (s<10 ? "0"+s : s);
+  }
+
+  function normalizeUrl(raw){
+    var u = (raw || "").trim();
+    if(!u) return "";
+    if(!/^https?:\/\//i.test(u)) u = "https://" + u;
+    return u;
+  }
+
+  function isValidTiktok(u){
+    return /(?:^|\.)(?:tiktok\.com|vt\.tiktok\.com|vm\.tiktok\.com)/i.test(u) && /tiktok\.com\//i.test(u);
+  }
+
+  function sanitize(name){
+    return (name || "tiktok").replace(/[\\/:*?"<>|#]/g, " ").replace(/\s+/g, " ").trim().slice(0, 48) || "tiktok";
+  }
+
+  /* Nama file selalu diberi label merek ZixDownloader */
+  function zxName(title, suffix){
+    return "ZixDownloader_" + sanitize(title) + suffix;
+  }
+
+  function setBusy(on, text){
+    busy = on;
+    el.btn.disabled = on;
+    el.btnLabel.textContent = on ? "Memproses…" : "Proses Sekarang";
+    el.status.classList.toggle("show", on);
+    if(text) el.statusText.textContent = text;
+    if(!on) el.status.classList.remove("show");
+  }
+
+  function showError(msg){
+    el.errorMsg.textContent = msg ? " " + msg : "";
+    el.error.classList.add("show");
+  }
+  function hideError(){ el.error.classList.remove("show"); }
+
+  /* ---------- History (localStorage) ---------- */
+  function loadHistory(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+    catch(e){ return []; }
+  }
+  function saveHistoryItem(item){
+    var h = loadHistory().filter(function(x){ return x.url !== item.url; });
+    h.unshift(item);
+    h = h.slice(0, 6);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(h)); } catch(e){}
+    renderHistory();
+  }
+  function renderHistory(){
+    var h = loadHistory();
+    if(!h.length){ el.historyBox.classList.remove("show"); el.histList.innerHTML = ""; return; }
+    el.historyBox.classList.add("show");
+    el.histList.innerHTML = "";
+    h.forEach(function(item){
+      var row = document.createElement("div");
+      row.className = "hist-item";
+      var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("viewBox","0 0 24 24"); icon.setAttribute("fill","none"); icon.setAttribute("stroke","currentColor"); icon.setAttribute("stroke-width","1.8");
+      icon.innerHTML = '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>';
+      var title = document.createElement("span");
+      title.className = "h-title";
+      title.textContent = item.title || item.url;
+      var time = document.createElement("span");
+      time.className = "h-time";
+      var d = new Date(item.ts);
+      time.textContent = d.toLocaleString("id-ID", {day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+      row.appendChild(icon); row.appendChild(title); row.appendChild(time);
+      row.addEventListener("click", function(){ el.input.value = item.url; el.input.focus(); });
+      el.histList.appendChild(row);
+    });
+  }
+  el.clearHistory.addEventListener("click", function(){
+    try { localStorage.removeItem(LS_KEY); } catch(e){}
+    renderHistory();
+    showToast("Riwayat dihapus");
+  });
+
+  /* ---------- Core fetch ---------- */
+  async function process(){
+    if(busy) return;
+    hideError();
+    el.result.classList.remove("show");
+    var url = normalizeUrl(el.input.value);
+    if(!url){
+      showError("Kotak tautan masih kosong. Tempel dulu tautan TikToknya.");
+      el.input.focus();
+      return;
+    }
+    if(!isValidTiktok(url)){
+      showError("Tautan tidak terlihat seperti tautan TikTok. Gunakan tautan dari Bagikan → Salin tautan.");
+      return;
+    }
+    setBusy(true, "Mengambil data postingan TikTok…");
+    try{
+      var resp = await fetch(API + "?url=" + encodeURIComponent(url) + "&hd=1", { method:"GET" });
+      if(!resp.ok) throw new Error("Server merespons kode " + resp.status);
+      var json = await resp.json();
+      if(json.code !== 0 || !json.data){
+        throw new Error(json.msg || "Postingan tidak ditemukan atau tidak tersedia.");
+      }
+      var data = json.data;
+      var images = Array.isArray(data.images) ? data.images : (Array.isArray(data.image_list) ? data.image_list : []);
+      var hasMedia = data.play || data.hdplay || data.music || images.length;
+      if(!hasMedia){
+        throw new Error("Postingan ini tidak berisi video, foto, maupun audio yang bisa diunduh.");
+      }
+      setBusy(false);
+      renderResult(data, url);
+      saveHistoryItem({ url: url, title: (data.title || "").slice(0, 80), ts: Date.now() });
+      el.result.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }catch(err){
+      setBusy(false);
+      showError(err && err.message ? err.message : "Tidak dapat menghubungi server pemroses. Periksa koneksi lalu coba lagi.");
+    }
+  }
+
+  function renderResult(d, originalUrl){
+    current = {
+      title: d.title || "(Tanpa deskripsi)",
+      play: d.play || "",
+      hdplay: d.hdplay || "",
+      music: d.music || "",
+      musicTitle: d.music_title || "Audio TikTok",
+      cover: d.cover || d.origin_cover || "",
+      author: d.author || {},
+      statistics: d.statistics || d,
+      id: d.id || "",
+      duration: d.duration || 0,
+      images: Array.isArray(d.images) ? d.images : (Array.isArray(d.image_list) ? d.image_list : []),
+      photoIndex: 0,
+      isImage: false
+    };
+    current.isImage = current.images.length > 0;
+
+    el.authorName.textContent = (current.author.nickname || current.author.unique_id || "Pengguna TikTok") + "";
+    el.authorUser.textContent = "@" + (current.author.unique_id || "unknown");
+    if(current.author.avatar_thumb && current.author.avatar_thumb.url_list && current.author.avatar_thumb.url_list[0]){
+      el.avatar.src = current.author.avatar_thumb.url_list[0];
+    } else if(current.author.avatar){
+      el.avatar.src = current.author.avatar;
+    } else {
+      el.avatar.style.display = "none";
+    }
+
+    el.desc.textContent = current.title;
+    el.desc.scrollTop = 0;
+
+    el.preview.classList.remove("has-video","has-photo");
+    el.video.removeAttribute("src"); el.video.load();
+    el.photo.removeAttribute("src");
+    if(current.isImage){
+      current.photoIndex = 0;
+      el.preview.classList.add("has-photo");
+      el.photo.src = current.images[0];
+      el.duration.style.display = "none";
+      buildThumbs(current.images);
+      el.typeBadge.className = "r-type photo";
+      el.typeBadge.textContent = "Foto / Slideshow";
+      el.vidOptions.style.display = "none";
+      el.imgOptions.style.display = "grid";
+      el.btnMP3Img.style.opacity = current.music ? "1" : ".45";
+      el.btnMP3Img.style.pointerEvents = current.music ? "auto" : "none";
+    }else{
+      if(current.cover){ el.cover.src = current.cover; }
+      if(current.play){ el.video.src = current.play; el.preview.classList.add("has-video"); }
+      el.duration.style.display = "";
+      el.duration.textContent = fmtDuration(current.duration);
+      el.thumbs.classList.remove("show"); el.thumbs.innerHTML = "";
+      el.typeBadge.className = "r-type video";
+      el.typeBadge.textContent = "Video";
+      el.imgOptions.style.display = "none";
+      el.vidOptions.style.display = "grid";
+    }
+
+    /* stats */
+    var s = current.statistics;
+    var items = [
+      ["play", s.play_count ?? s.playCount],
+      ["like", s.digg_count ?? s.diggCount],
+      ["comment", s.comment_count ?? s.commentCount],
+      ["share", s.share_count ?? s.shareCount]
+    ];
+    var icons = {
+      play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+      like: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.7-9.3-9A5.2 5.2 0 0 1 12 6.3 5.2 5.2 0 0 1 21.3 11c-1.8 4.3-9.3 9-9.3 9z"/></svg>',
+      comment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.2A8 8 0 1 1 21 12z"/></svg>',
+      share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 5l7 7-7 7v-4C8 15 5 17 3 20c0-7 4-11 11-12z"/></svg>'
+    };
+    var labels = { play:"ditonton", like:"suka", comment:"komentar", share:"dibagikan" };
+    el.stats.innerHTML = "";
+    items.forEach(function(it){
+      if(it[1] === undefined || it[1] === null) return;
+      var span = document.createElement("span");
+      span.innerHTML = icons[it[0]] + "<span>" + fmt(it[1]) + " " + labels[it[0]] + "</span>";
+      el.stats.appendChild(span);
+    });
+
+    /* button availability */
+    if(!current.isImage){
+      el.btnHD.style.opacity = current.hdplay ? "1" : ".45";
+      el.btnHD.style.pointerEvents = current.hdplay ? "auto" : "none";
+      el.btnVideo.style.opacity = current.play ? "1" : ".45";
+      el.btnVideo.style.pointerEvents = current.play ? "auto" : "none";
+      el.btnMP3.style.opacity = current.music ? "1" : ".45";
+      el.btnMP3.style.pointerEvents = current.music ? "auto" : "none";
+    }
+
+    el.result.classList.add("show");
+  }
+
+  /* Thumbnail galeri untuk postingan foto */
+  function buildThumbs(images){
+    el.thumbs.innerHTML = "";
+    if(!images || !images.length){ el.thumbs.classList.remove("show"); return; }
+    images.forEach(function(src, i){
+      var t = document.createElement("img");
+      t.className = "thumb" + (i === 0 ? " active" : "");
+      t.src = src;
+      t.alt = "Foto " + (i + 1);
+      t.addEventListener("click", function(){
+        current.photoIndex = i;
+        el.photo.src = src;
+        var all = el.thumbs.querySelectorAll(".thumb");
+        all.forEach(function(x, j){ x.classList.toggle("active", j === i); });
+      });
+      el.thumbs.appendChild(t);
+    });
+    el.thumbs.classList.add("show");
+  }
+
+  /* ---------- Downloads ---------- */
+  async function downloadFile(fileUrl, filename){
+    if(!fileUrl){ showToast("File tidak tersedia untuk format ini"); return; }
+    try{
+      var r = await fetch(fileUrl);
+      if(!r.ok) throw new Error("blob");
+      var blob = await r.blob();
+      var a = document.createElement("a");
+      var objUrl = URL.createObjectURL(blob);
+      a.href = objUrl; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(objUrl); }, 4000);
+      showToast("Mengunduh: " + filename);
+    }catch(e){
+      window.open(fileUrl, "_blank", "noopener");
+      showToast("Buka tab baru untuk menyimpan file");
+    }
+  }
+
+  el.btnHD.addEventListener("click", function(){
+    if(!current) return;
+    downloadFile(current.hdplay, zxName(current.title, "_HD.mp4"));
+  });
+  el.btnVideo.addEventListener("click", function(){
+    if(!current) return;
+    downloadFile(current.play, zxName(current.title, ".mp4"));
+  });
+  el.btnMP3.addEventListener("click", function(){
+    if(!current) return;
+    downloadFile(current.music, zxName(current.musicTitle, ".mp3"));
+  });
+  el.btnImgAll.addEventListener("click", async function(){
+    if(!current || !current.images.length){ showToast("Tidak ada foto pada postingan ini"); return; }
+    for(var i = 0; i < current.images.length; i++){
+      await downloadFile(current.images[i], zxName(current.title, "_Foto" + (i + 1) + ".jpg"));
+      await new Promise(function(res){ setTimeout(res, 450); });
+    }
+    showToast(current.images.length + " foto mulai diunduh (JPG)");
+  });
+  el.btnImgOne.addEventListener("click", function(){
+    if(!current || !current.images.length) return;
+    var i = current.photoIndex || 0;
+    downloadFile(current.images[i], zxName(current.title, "_Foto" + (i + 1) + ".jpg"));
+  });
+  el.btnMP3Img.addEventListener("click", function(){
+    if(!current) return;
+    downloadFile(current.music, zxName(current.musicTitle, ".mp3"));
+  });
+
+  /* ---------- Copy description ---------- */
+  el.copyBtn.addEventListener("click", async function(){
+    if(!current) return;
+    var text = current.title;
+    var ok = false;
+    try{
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }catch(e){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch(_){ ok = false; }
+      ta.remove();
+    }
+    if(ok){
+      el.copyBtn.classList.add("copied");
+      el.copyLabel.textContent = "Tersalin!";
+      showToast("Deskripsi disalin ke clipboard");
+      setTimeout(function(){
+        el.copyBtn.classList.remove("copied");
+        el.copyLabel.textContent = "Salin Deskripsi";
+      }, 1800);
+    }else{
+      showToast("Gagal menyalin — salin manual dari teks di atas");
+    }
+  });
+
+  /* ---------- Paste button ---------- */
+  el.paste.addEventListener("click", async function(){
+    try{
+      var text = await navigator.clipboard.readText();
+      if(text){
+        el.input.value = text.trim();
+        el.input.focus();
+        showToast("Isi clipboard ditempelkan");
+      }else{
+        showToast("Clipboard kosong");
+        el.input.focus();
+      }
+    }catch(e){
+      showToast("Izinkan akses clipboard, lalu tempel manual (Ctrl+V)");
+      el.input.focus();
+    }
+  });
+
+  /* ---------- Events ---------- */
+  el.btn.addEventListener("click", process);
+  el.input.addEventListener("keydown", function(e){
+    if(e.key === "Enter") process();
+  });
+
+  /* ===== Opening splash: tampil sebentar lalu hilang ===== */
+  var splash = document.getElementById("splash");
+  function closeSplash(){ if(splash) splash.classList.add("done"); }
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    closeSplash();
+  }else{
+    window.addEventListener("load", function(){ setTimeout(closeSplash, 2100); });
+    setTimeout(closeSplash, 3400); // cadangan bila load terlambat
+  }
+
+  /* ---------- Tandai tab yang sedang dibuka ---------- */
+  var navLinks = document.querySelectorAll('.nav-links a:not(.nav-badge), .tabbar a');
+  var spyTargets = [
+    [document.getElementById("fitur"), "#fitur"],
+    [document.getElementById("cara"), "#cara"],
+    [el.result, "#top"],
+    [document.getElementById("faq"), "#faq"]
+  ];
+  function updateTabs(){
+    var active = "#top";
+    var line = window.innerHeight * 0.4;
+    spyTargets.forEach(function(t){
+      if(t[0].offsetParent !== null && t[0].getBoundingClientRect().top <= line) active = t[1];
+    });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = "#faq";
+    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === active); });
+  }
+  window.addEventListener("scroll", updateTabs, { passive:true });
+  window.addEventListener("resize", updateTabs);
+  updateTabs();
+
+  renderHistory();
+})();
+</script>
+</body>
+</html>
