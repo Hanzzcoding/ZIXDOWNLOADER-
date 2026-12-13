@@ -18,6 +18,20 @@
   if(q.addEventListener) q.addEventListener("change", apply); else q.addListener(apply);
 })();
 </script>
+<script>
+/* Deteksi: dibuka di dalam aplikasi (APK) atau di browser biasa */
+(function(){
+  var ua = navigator.userAgent || "";
+  var flag = /[?&]app=1\b/.test(location.search);
+  try { if(flag) sessionStorage.setItem("zix_app","1"); else flag = sessionStorage.getItem("zix_app") === "1"; } catch(e){}
+  /* browser bawaan medsos juga WebView, jadi jangan dianggap aplikasi kita */
+  var sosmed = /FBAN|FBAV|Instagram|musical_ly|BytedanceWebview|trill|Line\/|Telegram|Twitter/i.test(ua);
+  var webview = /Android/i.test(ua) && /; wv\)/.test(ua) && !sosmed;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || document.referrer.indexOf("android-app://") === 0;
+  if(flag || webview || standalone) document.documentElement.classList.add("in-app");
+  if(/iPhone|iPad|iPod/i.test(ua)) document.documentElement.classList.add("no-apk");
+})();
+</script>
 <style>
   :root{
     --bg:#070b14;
@@ -312,12 +326,44 @@
   .poster-copy p{color:var(--muted);line-height:1.7;font-size:15px;margin-bottom:16px}
   .poster-copy ul{list-style:none;display:flex;flex-direction:column;gap:11px}
   .poster-copy li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px;line-height:1.5}
-  .poster-copy li::before{content:"✦";color:var(--cyan)}
+  .poster-copy li::before{content:"";color:var(--cyan)}
   /* ===== Tampilan adaptif (laptop / mobile) ===== */
   .wrap.nav{padding-left:20px;padding-right:20px}
   .wrap.hero{padding-left:20px;padding-right:20px}
   section[id],main[id]{scroll-margin-top:76px}
   .tabbar{display:none}
+  /* ----- Unduh beruntun ----- */
+  .bulk{scroll-margin-top:76px;padding:14px;text-align:left;border-radius:15px;border:1px solid var(--line);background:var(--panel);min-width:0}
+  .bulk[hidden]{display:none}
+  #bulkToggle{width:100%;flex:none;color:var(--text)}
+  .bulk h2{font-size:18px;margin-bottom:8px}
+  .bulk .desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:13px}
+  .bulk .desc b{color:var(--text)}
+  .bulk-msg{font-size:13px;color:var(--muted);margin-top:11px;line-height:1.5}
+  .bulk-msg:empty,.bulk [hidden]{display:none!important}
+  .bulk-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+  .bulk-bar .mini{flex:1;min-width:100px}
+  .bulk-scroll{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--bg2)}
+  .bulk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  html[data-device="desktop"] .bulk-grid{grid-template-columns:repeat(4,1fr)}
+  .pvid{position:relative;aspect-ratio:3/4;padding:0;border-radius:10px;overflow:hidden;background:var(--line);border:2px solid transparent;color:#fff}
+  .pvid img{width:100%;height:100%;object-fit:cover;display:block}
+  .pvid span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10.5px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .pvid i{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+  .pvid.sel{border-color:var(--cyan)}
+  .pvid.sel i{background:#25f4ee;border-color:#25f4ee}
+  .pvid.sel i::after{content:"";width:5px;height:10px;border:solid #06121f;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+  #bulkMore{width:100%;margin-top:8px}
+  #bulkGo{width:100%;margin-top:10px}
+  .ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+  .poster-copy li::before{content:""!important;flex:none;width:7px;height:7px;margin-top:7px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+  /* ----- Ajakan instal aplikasi (disembunyikan di dalam APK / iPhone) ----- */
+  .install{max-width:820px;margin:18px auto 0;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:18px;border:1px solid rgba(37,244,238,.35);background:linear-gradient(135deg,rgba(254,44,85,.13),rgba(37,244,238,.11))}
+  .install .txt{flex:1;min-width:0}
+  .install b{display:block;font-size:15px;margin-bottom:3px}
+  .install span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
+  html[data-device="mobile"] .install{flex-direction:column;align-items:stretch;text-align:center}
+  html.in-app .only-web,html.no-apk .only-web{display:none!important}
   /* ----- Tampilan ala TikTok ----- */
   .rail{position:absolute;right:8px;bottom:78px;display:flex;flex-direction:column;align-items:center;gap:11px;z-index:3}
   .rail button{background:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000}
@@ -511,6 +557,7 @@
       <a href="#fitur" data-nav="#fitur">Fitur</a>
       <a href="#cara" data-nav="#cara">Cara Kerja</a>
       <a href="#faq" data-nav="#faq">FAQ</a>
+      <a class="only-web" href="https://files.catbox.moe/2oklse.apk" download>Instal Aplikasi</a>
       <a class="nav-badge" href="#top" data-nav="#top">Gratis · Tanpa Watermark</a>
     </nav>
   </div>
@@ -519,14 +566,15 @@
 <main id="top">
   <!-- ===== Hero ===== -->
   <div class="wrap hero">
-    <span class="tag">⚡ Proses cepat · Tanpa login · Tanpa watermark</span>
+    <span class="tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Proses cepat · Tanpa login · Tanpa watermark</span>
     <h1>Download Video TikTok <span class="grad">Tanpa Watermark</span> <br />Kualitas HD &amp; MP3</h1>
     <p class="sub">Tempel tautan postingan TikTok, lalu unduh video tanpa watermark, versi HD, atau ekstrak audio MP3. Deskripsi postingan bisa disalin satu klik.</p>
 
     <p style="margin-top:18px;color:var(--muted);font-size:14px;line-height:1.7">
-      📢 <b style="color:var(--text)">ZixDownloader</b> saat ini mendukung <b style="color:var(--cyan)">TikTok</b> (video, foto, dan audio).<br />
+      <b style="color:var(--text)">ZixDownloader</b> saat ini mendukung <b style="color:var(--cyan)">TikTok</b> (video, foto, dan audio).<br />
       YouTube, Instagram, Facebook, dan media sosial lainnya <b style="color:var(--pink)">segera hadir</b>.
     </p>
+
 
     <!-- Download box -->
     <div class="dl-box">
@@ -551,11 +599,11 @@
         <span class="chip"><span class="dot"></span><span>Salin deskripsi</span></span>
       </div>
 
-      <a class="how-link" href="#tutorial" data-nav="#tutorial">❓ Cara salin tautan TikTok</a>
+      <a class="how-link" href="#tutorial" data-nav="#tutorial"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg> Cara salin tautan TikTok</a>
 
       <div class="prefs">
-        <button class="mini" type="button" id="themeBtn">☀️ Mode terang</button>
-        <button class="mini" type="button" id="autoBtn">⚡ Tempel langsung proses</button>
+        <button class="mini" type="button" id="themeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg> Mode terang</button>
+        <button class="mini" type="button" id="autoBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Tempel langsung proses</button>
       </div>
 
       <div class="status" id="statusBox">
@@ -576,7 +624,15 @@
       </div>
     </div>
 
-    <div class="favs" id="favBox" hidden><h3>★ Favorit kamu</h3><div id="favList"></div></div>
+    <div class="install only-web">
+      <div class="txt">
+        <b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8m-3-3 3 3 3-3"/></svg> Pasang aplikasi ZixDownloader</b>
+        <span>Khusus HP Android. Setelah terunduh, buka file APK lalu izinkan pemasangan jika diminta.</span>
+      </div>
+      <a class="btn btn-primary" href="https://files.catbox.moe/2oklse.apk" download>Instal Aplikasi</a>
+    </div>
+
+    <div class="favs" id="favBox" hidden><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.800 5.700 6.200.9-4.500 4.400 1 6.200L12 17.300l-5.500 2.900 1-6.200L3 9.600l6.200-.9z"/></svg> Favorit kamu</h3><div id="favList"></div></div>
 
     <!-- History -->
     <div class="history" id="historyBox">
@@ -703,8 +759,8 @@
               <button type="button" id="tkFav" aria-label="Favorit"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><span></span></button>
               <button type="button" id="tkShare" aria-label="Bagikan"><i><svg viewBox="0 0 24 24"><path d="M13 4l9 8-9 8v-4.500C7 15.500 4 17 2 20c0-6 3.500-10.500 11-11.500z"/></svg></i><span></span></button>
             </div>
-            <button class="nav-photo" id="prevPhoto" type="button" style="left:8px" aria-label="Foto sebelumnya">‹</button>
-            <button class="nav-photo" id="nextPhoto" type="button" style="right:60px" aria-label="Foto berikutnya">›</button>
+            <button class="nav-photo" id="prevPhoto" type="button" style="left:8px" aria-label="Foto sebelumnya"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button class="nav-photo" id="nextPhoto" type="button" style="right:60px" aria-label="Foto berikutnya"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="m9 5 7 7-7 7"/></svg></button>
           </div>
           <div class="thumbs" id="thumbs"></div>
           <div class="speed" id="speedBar">
@@ -712,7 +768,7 @@
             <button class="mini active" type="button" data-speed="1">1x</button>
             <button class="mini" type="button" data-speed="1.5">1.5x</button>
             <button class="mini" type="button" data-speed="2">2x</button>
-            <button class="mini" type="button" id="loopBtn">🔁 Ulangi</button>
+            <button class="mini" type="button" id="loopBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg> Ulangi</button>
           </div>
           <p class="note">Suka &amp; favorit di sini hanya tampilan di web ini, tidak terhubung ke akun TikTok.</p>
         </div>
@@ -740,7 +796,7 @@
           <div class="r-stats" id="rStats"></div>
           <div class="tools">
             <button class="mini" type="button" id="tagBtn"># Salin Hashtag</button>
-            <button class="mini" type="button" id="coverBtn">🖼 Unduh Sampul</button>
+            <button class="mini" type="button" id="coverBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg> Unduh Sampul</button>
           </div>
           <audio id="rAudio" controls preload="none"></audio>
           <details class="info"><summary>Info detail postingan</summary><dl id="infoList"></dl></details>
@@ -789,7 +845,27 @@
               <span class="go mp3">Unduh MP3</span>
             </button>
           </div>
-          <button class="btn again" id="againBtn" type="button">＋ Unduh Video atau Gambar Lain</button>
+          <button class="btn btn-ghost" type="button" id="bulkToggle" aria-expanded="false" aria-controls="bulk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m-4-4 4 4 4-4M4 17h16M4 21h16"/></svg> <span>Unduh Beruntun</span></button>
+    <div class="bulk" id="bulk" hidden>
+      <h2>Unduh Beruntun</h2>
+      <p class="desc"><b>Artinya:</b> mengunduh banyak postingan sekaligus, satu per satu secara otomatis.<br />
+      <b>Gunanya:</b> ambil video lain dari akun ini tanpa salin link satu-satu. Pilih yang mau diunduh, lalu tekan unduh.</p>
+      <p class="bulk-msg" id="bulkMsg" aria-live="polite"></p>
+      <div id="bulkPanel" hidden>
+        <div class="bulk-bar">
+          <button class="mini" type="button" id="bulkAll">Pilih semua</button>
+          <button class="mini" type="button" id="bulkNone">Batal pilih</button>
+          <button class="mini active" type="button" data-fmt="video">Video / Foto</button>
+          <button class="mini" type="button" data-fmt="music">MP3</button>
+        </div>
+        <div class="bulk-scroll">
+          <div class="bulk-grid" id="bulkGrid"></div>
+          <button class="mini" type="button" id="bulkMore">Muat lebih banyak</button>
+        </div>
+        <button class="btn btn-primary" type="button" id="bulkGo">Unduh</button>
+      </div>
+    </div>
+          <button class="btn again" id="againBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Unduh Video atau Gambar Lain</button>
         </div>
       </div>
     </div>
@@ -861,7 +937,7 @@
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-box" role="dialog" aria-modal="true">
-    <div class="sheet-head"><span id="sheetTitle"></span><button class="mini" type="button" id="sheetClose">✕</button></div>
+    <div class="sheet-head"><span id="sheetTitle"></span><button class="mini" type="button" id="sheetClose" aria-label="Tutup"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
 </div>
@@ -1030,6 +1106,11 @@
       el.input.focus();
       return;
     }
+    var lain = url.match(/(youtube\.com|youtu\.be|instagram\.com|facebook\.com|fb\.watch)/i);
+    if(lain){
+      showError("YouTube, Instagram, dan Facebook belum didukung (segera hadir). Untuk sekarang pakai tautan TikTok.");
+      return;
+    }
     if(!isValidTiktok(url)){
       showError("Tautan tidak terlihat seperti tautan TikTok. Gunakan tautan dari Bagikan → Salin tautan.");
       return;
@@ -1176,7 +1257,15 @@
 
   /* ---------- Downloads ---------- */
   async function downloadFile(fileUrl, filename){
-    if(!fileUrl){ showToast("File tidak tersedia untuk format ini"); return; }
+    if(!fileUrl){ showToast("File tidak tersedia untuk format ini"); return false; }
+    if(document.documentElement.classList.contains("in-app")){
+      var link = document.createElement("a");
+      link.href = new URL(fileUrl, "https://www.tikwm.com/").href;
+      link.download = filename;
+      document.body.appendChild(link); link.click(); link.remove();
+      showToast("Memulai unduhan…");
+      return true;
+    }
     try{
       var r = await fetch(fileUrl);
       if(!r.ok) throw new Error("blob");
@@ -1187,9 +1276,11 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(objUrl); }, 4000);
       showToast("Mengunduh: " + filename);
+      return true;
     }catch(e){
       window.open(fileUrl, "_blank", "noopener");
       showToast("Buka tab baru untuk menyimpan file");
+      return false;
     }
   }
 
@@ -1258,7 +1349,7 @@
   document.getElementById("againBtn").addEventListener("click", function(){
     current = null;
     el.input.value = "";
-    closeSheet(); $("rAudio").pause();
+    closeSheet(); $("rAudio").pause(); bulk.stop = true;
     el.video.pause(); el.video.removeAttribute("src"); el.video.load();
     el.result.classList.remove("show");
     hideError();
@@ -1396,6 +1487,7 @@
     $("sheetBody").appendChild(n);
     return n;
   }
+  function withIcon(n, icon, text){ n.innerHTML = icon + " " + text; return n; }
   $("sheetClose").addEventListener("click", closeSheet);
   $("sheet").addEventListener("click", function(e){ if(e.target === $("sheet")) closeSheet(); });
 
@@ -1418,7 +1510,7 @@
         var body = document.createElement("div");
         var name = document.createElement("b"); name.textContent = user.nickname || user.unique_id || "Pengguna";
         var txt = document.createElement("div"); txt.textContent = c.text || "";
-        var likes = document.createElement("small"); likes.textContent = "♥ " + fmt(c.digg_count);
+        var likes = document.createElement("small"); likes.textContent = fmt(c.digg_count) + " suka";
         body.append(name, txt, likes); row.append(img, body);
       });
     }catch(e){
@@ -1430,9 +1522,9 @@
     if(!current) return;
     openSheet("Bagikan");
     var url = current.url;
-    sheetNode("button", "mini", "🔗 Salin tautan").addEventListener("click", function(){ closeSheet(); copyText(url, "Tautan disalin"); });
+    withIcon(sheetNode("button", "mini"), '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.500 1.500M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg>', "Salin tautan").addEventListener("click", function(){ closeSheet(); copyText(url, "Tautan disalin"); });
     if(navigator.share){
-      sheetNode("button", "mini", "📤 Bagikan ke aplikasi lain").addEventListener("click", function(){ closeSheet(); navigator.share({ url:url }).catch(function(){}); });
+      withIcon(sheetNode("button", "mini"), '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>', "Bagikan ke aplikasi lain").addEventListener("click", function(){ closeSheet(); navigator.share({ url:url }).catch(function(){}); });
     }
   });
 
@@ -1462,7 +1554,7 @@
       var row = document.createElement("div"); row.className = "fav";
       var open = document.createElement("button"); open.type = "button"; open.className = "mini"; open.textContent = f.title || f.url;
       open.addEventListener("click", function(){ el.input.value = f.url; window.scrollTo({ top:0 }); process(); });
-      var del = document.createElement("button"); del.type = "button"; del.className = "mini"; del.textContent = "✕"; del.style.flex = "none"; del.setAttribute("aria-label", "Hapus favorit");
+      var del = document.createElement("button"); del.type = "button"; del.className = "mini"; del.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; del.style.flex = "none"; del.setAttribute("aria-label", "Hapus favorit");
       del.addEventListener("click", function(){ store("zix_fav", favs().filter(function(x){ return x.url !== f.url; })); renderFavs(); if(current) paintFav(); });
       row.append(open, del); $("favList").appendChild(row);
     });
@@ -1504,7 +1596,7 @@
   /* 8. Mode terang */
   function setTheme(light){
     document.documentElement.classList.toggle("light", light);
-    $("themeBtn").textContent = light ? "🌙 Mode gelap" : "☀️ Mode terang";
+    $("themeBtn").innerHTML = light ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg> Mode gelap' : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg> Mode terang';
   }
   setTheme(!!store("zix_light"));
   $("themeBtn").addEventListener("click", function(){
@@ -1540,7 +1632,7 @@
   /* isi ulang tampilan tiap postingan baru (termasuk 4. info detail, 5. dengar audio) */
   function decorate(d, url){
     current.url = url;
-    closeSheet();
+    closeSheet(); bulkShow(false); bulk.stop = true;
     var a = current.author;
     $("capUser").textContent = "@" + (a.unique_id || "unknown");
     $("capText").textContent = current.title;
@@ -1576,6 +1668,133 @@
     });
   }
   renderFavs();
+
+
+  /* ---------- Unduh beruntun dari profil ---------- */
+  var bulk = { seq:0, user:"", cursor:0, items:{}, order:[], picked:new Set(), format:"video", loading:false, running:false, stop:false };
+  function bulkAbs(u){ return u ? new URL(u, "https://www.tikwm.com/").href : ""; }
+  function bulkSay(t){ $("bulkMsg").textContent = t; }
+  function bulkPaint(){
+    $("bulkGrid").querySelectorAll(".pvid").forEach(function(c){
+      var on = bulk.picked.has(c.getAttribute("data-id"));
+      c.classList.toggle("sel", on); c.setAttribute("aria-pressed", String(on));
+    });
+    if(!bulk.running){
+      $("bulkGo").textContent = "Unduh (" + bulk.picked.size + " dipilih)";
+      $("bulkGo").disabled = !bulk.picked.size;
+    }
+  }
+  function bulkAdd(v){
+    var id = String(v.video_id || v.aweme_id || "");
+    if(!id || bulk.items[id]) return;
+    bulk.items[id] = v; bulk.order.push(id);
+    var c = document.createElement("button"); c.type = "button"; c.className = "pvid"; c.setAttribute("data-id", id);
+    c.setAttribute("aria-label", v.title || "Postingan");
+    var img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = bulkAbs(v.cover);
+    var info = document.createElement("span");
+    info.textContent = (v.images && v.images.length ? v.images.length + " foto" : fmtDuration(v.duration)) + " · " + fmt(v.play_count) + " tayang";
+    c.append(img, info, document.createElement("i"));
+    c.addEventListener("click", function(){
+      if(bulk.running) return;
+      if(bulk.picked.has(id)) bulk.picked.delete(id); else bulk.picked.add(id);
+      bulkPaint();
+    });
+    $("bulkGrid").appendChild(c);
+  }
+  /* coba beberapa bentuk permintaan; layanan gratis membatasi 1 permintaan per detik */
+  async function bulkFetch(user, cursor){
+    var tries = [["GET", user], ["GET", "@" + user], ["POST", user]];
+    var why = "";
+    for(var i = 0; i < tries.length; i++){
+      if(i) await new Promise(function(res){ setTimeout(res, 1300); });
+      try{
+        var q = new URLSearchParams({ unique_id:tries[i][1], count:"30", cursor:String(cursor) });
+        var r = tries[i][0] === "GET" ? await fetch(API + "user/posts?" + q) : await fetch(API + "user/posts", { method:"POST", body:q });
+        if(!r.ok){ why = "server menjawab kode " + r.status; continue; }
+        var j = await r.json();
+        if(j.code === 0 && j.data && Array.isArray(j.data.videos)) return j;
+        why = j.msg || "jawaban server tidak berisi daftar video";
+      }catch(e){ why = "browser tidak bisa menghubungi server (diblokir atau koneksi putus)"; }
+    }
+    throw new Error(why);
+  }
+  async function bulkLoad(){
+    if(bulk.loading) return;
+    var seq = bulk.seq;
+    bulk.loading = true; $("bulkMore").disabled = true;
+    bulkSay("Memuat video @" + bulk.user + "…");
+    try{
+      var j = await bulkFetch(bulk.user, bulk.cursor);
+      if(seq !== bulk.seq) return;
+      var list = j && j.data && j.data.videos;
+      list.forEach(bulkAdd);
+      bulk.cursor = j.data.cursor;
+      $("bulkMore").hidden = !j.data.hasMore;
+      $("bulkPanel").hidden = !bulk.order.length;
+      bulkSay(bulk.order.length ? "@" + bulk.user + ": " + bulk.order.length + " postingan. Ketuk yang mau diunduh." : "Tidak ada postingan publik di akun ini.");
+      bulkPaint();
+    }catch(e){
+      if(seq !== bulk.seq) return;
+      bulkSay("Daftar video belum bisa dimuat. Alasan: " + e.message + ". Tutup lalu buka lagi untuk mencoba ulang.");
+    }
+    bulk.loading = false; $("bulkMore").disabled = false;
+  }
+  function bulkShow(open){
+    $("bulk").hidden = !open;
+    $("bulkToggle").setAttribute("aria-expanded", String(open));
+    $("bulkToggle").querySelector("span").textContent = open ? "Tutup Unduh Beruntun" : "Unduh Beruntun";
+  }
+  $("bulkToggle").addEventListener("click", function(){
+    if(!current) return;
+    var open = $("bulk").hidden;
+    bulkShow(open);
+    if(!open) return;
+    $("bulk").scrollIntoView({ behavior:"smooth", block:"start" });
+    var user = current.author.unique_id || "";
+    if(user === bulk.user && bulk.order.length) return;
+    if(bulk.running){ showToast("Tunggu unduhan sebelumnya berhenti"); bulkShow(false); return; }
+    bulk.seq++; bulk.loading = false;
+    bulk.user = user; bulk.cursor = 0; bulk.items = {}; bulk.order = []; bulk.picked.clear();
+    $("bulkGrid").innerHTML = ""; $("bulkPanel").hidden = true;
+    if(!user){ bulkSay("Nama akun postingan ini tidak tersedia."); return; }
+    bulkLoad();
+  });
+  $("bulkMore").addEventListener("click", bulkLoad);
+  $("bulkAll").addEventListener("click", function(){ if(bulk.running) return; bulk.order.forEach(function(id){ bulk.picked.add(id); }); bulkPaint(); });
+  $("bulkNone").addEventListener("click", function(){ if(bulk.running) return; bulk.picked.clear(); bulkPaint(); });
+  document.querySelectorAll("[data-fmt]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(bulk.running) return;
+      bulk.format = b.getAttribute("data-fmt");
+      document.querySelectorAll("[data-fmt]").forEach(function(x){ x.classList.toggle("active", x === b); });
+    });
+  });
+  $("bulkGo").addEventListener("click", async function(){
+    if(bulk.running){ bulk.stop = true; return; }
+    var ids = bulk.order.filter(function(id){ return bulk.picked.has(id); });
+    if(!ids.length) return;
+    bulk.running = true; bulk.stop = false;
+    $("bulkGo").textContent = "Hentikan";
+    var done = 0, fail = 0;
+    for(var i = 0; i < ids.length && !bulk.stop; i++){
+      var v = bulk.items[ids[i]], files = [];
+      if(bulk.format === "music") files.push([v.music, ".mp3"]);
+      else if(v.images && v.images.length) v.images.forEach(function(u, n){ files.push([u, "_Foto" + (n + 1) + ".jpg"]); });
+      else files.push([v.play, ".mp4"]);
+      bulkSay("Mengunduh " + (i + 1) + " dari " + ids.length + "…");
+      var ok = true;
+      for(var k = 0; k < files.length && !bulk.stop; k++){
+        var saved = await downloadFile(bulkAbs(files[k][0]), zxName(v.title, "_" + ids[i].slice(-6) + files[k][1]));
+        if(!saved) ok = false;
+        await new Promise(function(res){ setTimeout(res, 900); });
+      }
+      if(k < files.length) break;
+      if(ok){ done++; bulk.picked.delete(ids[i]); bulkPaint(); } else fail++;
+    }
+    bulk.running = false;
+    bulkSay((bulk.stop ? "Dihentikan. " : "Selesai. ") + done + " diproses" + (fail ? ", " + fail + " gagal (masih terpilih)" : "") + ".");
+    bulkPaint();
+  });
 
   renderHistory();
 })();
