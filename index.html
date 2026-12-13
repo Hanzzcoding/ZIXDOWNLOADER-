@@ -332,29 +332,16 @@
   .wrap.hero{padding-left:20px;padding-right:20px}
   section[id],main[id]{scroll-margin-top:76px}
   .tabbar{display:none}
-  /* ----- Unduh beruntun ----- */
-  .bulk{scroll-margin-top:76px;padding:14px;text-align:left;border-radius:15px;border:1px solid var(--line);background:var(--panel);min-width:0}
-  .bulk[hidden]{display:none}
-  #bulkToggle{width:100%;flex:none;color:var(--text)}
-  .bulk h2{font-size:18px;margin-bottom:8px}
-  .bulk .desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:13px}
-  .bulk .desc b{color:var(--text)}
-  .bulk-msg{font-size:13px;color:var(--muted);margin-top:11px;line-height:1.5}
-  .bulk-msg:empty,.bulk [hidden]{display:none!important}
-  .bulk-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
-  .bulk-bar .mini{flex:1;min-width:100px}
-  .bulk-scroll{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--bg2)}
-  .bulk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  html[data-device="desktop"] .bulk-grid{grid-template-columns:repeat(4,1fr)}
-  .pvid{position:relative;aspect-ratio:3/4;padding:0;border-radius:10px;overflow:hidden;background:var(--line);border:2px solid transparent;color:#fff}
-  .pvid img{width:100%;height:100%;object-fit:cover;display:block}
-  .pvid span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10.5px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85))}
-  .pvid i{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
-  .pvid.sel{border-color:var(--cyan)}
-  .pvid.sel i{background:#25f4ee;border-color:#25f4ee}
-  .pvid.sel i::after{content:"";width:5px;height:10px;border:solid #06121f;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
-  #bulkMore{width:100%;margin-top:8px}
-  #bulkGo{width:100%;margin-top:10px}
+  /* ----- Dukung kami ----- */
+  .support{max-width:820px;margin:18px auto 0;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+  .support h2{font-size:18px;margin-bottom:6px}
+  .support > p{font-size:13px;color:var(--muted);line-height:1.6}
+  .pay{display:flex;gap:8px}
+  .pay .btn{flex:1;min-width:0;height:48px;padding:0 10px;font-size:14px}
+  .pay .btn-ghost{color:var(--text)}
+  .qris{margin-top:12px}
+  .qris[hidden]{display:none}
+  .qris img{display:block;width:100%;max-width:300px;margin:0 auto 10px;border-radius:14px;background:#fff;padding:8px}
   .ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
   .poster-copy li::before{content:""!important;flex:none;width:7px;height:7px;margin-top:7px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
   /* ----- Ajakan instal aplikasi (disembunyikan di dalam APK / iPhone) ----- */
@@ -632,6 +619,21 @@
       <a class="btn btn-primary" href="https://files.catbox.moe/2oklse.apk" download>Instal Aplikasi</a>
     </div>
 
+    <div class="support" id="dukung">
+      <h2>Dukung Kami</h2>
+      <p>Bantu kami terus mengembangkan web ini. Dukungan sukarela <b style="color:var(--cyan)">Rp5.000</b>.</p>
+      <div style="height:13px"></div>
+      <div class="pay">
+        <button class="btn btn-ghost" type="button" id="qrisBtn" aria-expanded="false" aria-controls="qrisBox">Bayar via QRIS</button>
+        <a class="btn btn-primary" href="https://m.dana.id/n/link/minta?full_url=https://qr.dana.id/v1/281012092026121393657683" target="_blank" rel="noopener">Via Link DANA</a>
+      </div>
+      <p style="margin-top:11px">Ketik nominal <b style="color:var(--cyan)">Rp5.000</b> saat membayar, lalu cek nama penerima sebelum konfirmasi.</p>
+      <div class="qris" id="qrisBox" hidden>
+        <img src="https://files.catbox.moe/iwv4w1.png" alt="Kode QRIS untuk mendukung ZixDownloader" loading="lazy" />
+        <p class="note">Scan dengan e-wallet atau m-banking. Kalau pakai HP ini saja, simpan gambarnya lalu pilih dari galeri di menu scan.</p>
+      </div>
+    </div>
+
     <div class="favs" id="favBox" hidden><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.800 5.700 6.200.9-4.500 4.400 1 6.200L12 17.300l-5.500 2.900 1-6.200L3 9.600l6.200-.9z"/></svg> Favorit kamu</h3><div id="favList"></div></div>
 
     <!-- History -->
@@ -845,26 +847,6 @@
               <span class="go mp3">Unduh MP3</span>
             </button>
           </div>
-          <button class="btn btn-ghost" type="button" id="bulkToggle" aria-expanded="false" aria-controls="bulk"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10m-4-4 4 4 4-4M4 17h16M4 21h16"/></svg> <span>Unduh Beruntun</span></button>
-    <div class="bulk" id="bulk" hidden>
-      <h2>Unduh Beruntun</h2>
-      <p class="desc"><b>Artinya:</b> mengunduh banyak postingan sekaligus, satu per satu secara otomatis.<br />
-      <b>Gunanya:</b> ambil video lain dari akun ini tanpa salin link satu-satu. Pilih yang mau diunduh, lalu tekan unduh.</p>
-      <p class="bulk-msg" id="bulkMsg" aria-live="polite"></p>
-      <div id="bulkPanel" hidden>
-        <div class="bulk-bar">
-          <button class="mini" type="button" id="bulkAll">Pilih semua</button>
-          <button class="mini" type="button" id="bulkNone">Batal pilih</button>
-          <button class="mini active" type="button" data-fmt="video">Video / Foto</button>
-          <button class="mini" type="button" data-fmt="music">MP3</button>
-        </div>
-        <div class="bulk-scroll">
-          <div class="bulk-grid" id="bulkGrid"></div>
-          <button class="mini" type="button" id="bulkMore">Muat lebih banyak</button>
-        </div>
-        <button class="btn btn-primary" type="button" id="bulkGo">Unduh</button>
-      </div>
-    </div>
           <button class="btn again" id="againBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Unduh Video atau Gambar Lain</button>
         </div>
       </div>
@@ -1349,7 +1331,7 @@
   document.getElementById("againBtn").addEventListener("click", function(){
     current = null;
     el.input.value = "";
-    closeSheet(); $("rAudio").pause(); bulk.stop = true;
+    closeSheet(); $("rAudio").pause();
     el.video.pause(); el.video.removeAttribute("src"); el.video.load();
     el.result.classList.remove("show");
     hideError();
@@ -1632,7 +1614,7 @@
   /* isi ulang tampilan tiap postingan baru (termasuk 4. info detail, 5. dengar audio) */
   function decorate(d, url){
     current.url = url;
-    closeSheet(); bulkShow(false); bulk.stop = true;
+    closeSheet();
     var a = current.author;
     $("capUser").textContent = "@" + (a.unique_id || "unknown");
     $("capText").textContent = current.title;
@@ -1670,130 +1652,11 @@
   renderFavs();
 
 
-  /* ---------- Unduh beruntun dari profil ---------- */
-  var bulk = { seq:0, user:"", cursor:0, items:{}, order:[], picked:new Set(), format:"video", loading:false, running:false, stop:false };
-  function bulkAbs(u){ return u ? new URL(u, "https://www.tikwm.com/").href : ""; }
-  function bulkSay(t){ $("bulkMsg").textContent = t; }
-  function bulkPaint(){
-    $("bulkGrid").querySelectorAll(".pvid").forEach(function(c){
-      var on = bulk.picked.has(c.getAttribute("data-id"));
-      c.classList.toggle("sel", on); c.setAttribute("aria-pressed", String(on));
-    });
-    if(!bulk.running){
-      $("bulkGo").textContent = "Unduh (" + bulk.picked.size + " dipilih)";
-      $("bulkGo").disabled = !bulk.picked.size;
-    }
-  }
-  function bulkAdd(v){
-    var id = String(v.video_id || v.aweme_id || "");
-    if(!id || bulk.items[id]) return;
-    bulk.items[id] = v; bulk.order.push(id);
-    var c = document.createElement("button"); c.type = "button"; c.className = "pvid"; c.setAttribute("data-id", id);
-    c.setAttribute("aria-label", v.title || "Postingan");
-    var img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = bulkAbs(v.cover);
-    var info = document.createElement("span");
-    info.textContent = (v.images && v.images.length ? v.images.length + " foto" : fmtDuration(v.duration)) + " · " + fmt(v.play_count) + " tayang";
-    c.append(img, info, document.createElement("i"));
-    c.addEventListener("click", function(){
-      if(bulk.running) return;
-      if(bulk.picked.has(id)) bulk.picked.delete(id); else bulk.picked.add(id);
-      bulkPaint();
-    });
-    $("bulkGrid").appendChild(c);
-  }
-  /* coba beberapa bentuk permintaan; layanan gratis membatasi 1 permintaan per detik */
-  async function bulkFetch(user, cursor){
-    var tries = [["GET", user], ["GET", "@" + user], ["POST", user]];
-    var why = "";
-    for(var i = 0; i < tries.length; i++){
-      if(i) await new Promise(function(res){ setTimeout(res, 1300); });
-      try{
-        var q = new URLSearchParams({ unique_id:tries[i][1], count:"30", cursor:String(cursor) });
-        var r = tries[i][0] === "GET" ? await fetch(API + "user/posts?" + q) : await fetch(API + "user/posts", { method:"POST", body:q });
-        if(!r.ok){ why = "server menjawab kode " + r.status; continue; }
-        var j = await r.json();
-        if(j.code === 0 && j.data && Array.isArray(j.data.videos)) return j;
-        why = j.msg || "jawaban server tidak berisi daftar video";
-      }catch(e){ why = "browser tidak bisa menghubungi server (diblokir atau koneksi putus)"; }
-    }
-    throw new Error(why);
-  }
-  async function bulkLoad(){
-    if(bulk.loading) return;
-    var seq = bulk.seq;
-    bulk.loading = true; $("bulkMore").disabled = true;
-    bulkSay("Memuat video @" + bulk.user + "…");
-    try{
-      var j = await bulkFetch(bulk.user, bulk.cursor);
-      if(seq !== bulk.seq) return;
-      var list = j && j.data && j.data.videos;
-      list.forEach(bulkAdd);
-      bulk.cursor = j.data.cursor;
-      $("bulkMore").hidden = !j.data.hasMore;
-      $("bulkPanel").hidden = !bulk.order.length;
-      bulkSay(bulk.order.length ? "@" + bulk.user + ": " + bulk.order.length + " postingan. Ketuk yang mau diunduh." : "Tidak ada postingan publik di akun ini.");
-      bulkPaint();
-    }catch(e){
-      if(seq !== bulk.seq) return;
-      bulkSay("Daftar video belum bisa dimuat. Alasan: " + e.message + ". Tutup lalu buka lagi untuk mencoba ulang.");
-    }
-    bulk.loading = false; $("bulkMore").disabled = false;
-  }
-  function bulkShow(open){
-    $("bulk").hidden = !open;
-    $("bulkToggle").setAttribute("aria-expanded", String(open));
-    $("bulkToggle").querySelector("span").textContent = open ? "Tutup Unduh Beruntun" : "Unduh Beruntun";
-  }
-  $("bulkToggle").addEventListener("click", function(){
-    if(!current) return;
-    var open = $("bulk").hidden;
-    bulkShow(open);
-    if(!open) return;
-    $("bulk").scrollIntoView({ behavior:"smooth", block:"start" });
-    var user = current.author.unique_id || "";
-    if(user === bulk.user && bulk.order.length) return;
-    if(bulk.running){ showToast("Tunggu unduhan sebelumnya berhenti"); bulkShow(false); return; }
-    bulk.seq++; bulk.loading = false;
-    bulk.user = user; bulk.cursor = 0; bulk.items = {}; bulk.order = []; bulk.picked.clear();
-    $("bulkGrid").innerHTML = ""; $("bulkPanel").hidden = true;
-    if(!user){ bulkSay("Nama akun postingan ini tidak tersedia."); return; }
-    bulkLoad();
-  });
-  $("bulkMore").addEventListener("click", bulkLoad);
-  $("bulkAll").addEventListener("click", function(){ if(bulk.running) return; bulk.order.forEach(function(id){ bulk.picked.add(id); }); bulkPaint(); });
-  $("bulkNone").addEventListener("click", function(){ if(bulk.running) return; bulk.picked.clear(); bulkPaint(); });
-  document.querySelectorAll("[data-fmt]").forEach(function(b){
-    b.addEventListener("click", function(){
-      if(bulk.running) return;
-      bulk.format = b.getAttribute("data-fmt");
-      document.querySelectorAll("[data-fmt]").forEach(function(x){ x.classList.toggle("active", x === b); });
-    });
-  });
-  $("bulkGo").addEventListener("click", async function(){
-    if(bulk.running){ bulk.stop = true; return; }
-    var ids = bulk.order.filter(function(id){ return bulk.picked.has(id); });
-    if(!ids.length) return;
-    bulk.running = true; bulk.stop = false;
-    $("bulkGo").textContent = "Hentikan";
-    var done = 0, fail = 0;
-    for(var i = 0; i < ids.length && !bulk.stop; i++){
-      var v = bulk.items[ids[i]], files = [];
-      if(bulk.format === "music") files.push([v.music, ".mp3"]);
-      else if(v.images && v.images.length) v.images.forEach(function(u, n){ files.push([u, "_Foto" + (n + 1) + ".jpg"]); });
-      else files.push([v.play, ".mp4"]);
-      bulkSay("Mengunduh " + (i + 1) + " dari " + ids.length + "…");
-      var ok = true;
-      for(var k = 0; k < files.length && !bulk.stop; k++){
-        var saved = await downloadFile(bulkAbs(files[k][0]), zxName(v.title, "_" + ids[i].slice(-6) + files[k][1]));
-        if(!saved) ok = false;
-        await new Promise(function(res){ setTimeout(res, 900); });
-      }
-      if(k < files.length) break;
-      if(ok){ done++; bulk.picked.delete(ids[i]); bulkPaint(); } else fail++;
-    }
-    bulk.running = false;
-    bulkSay((bulk.stop ? "Dihentikan. " : "Selesai. ") + done + " diproses" + (fail ? ", " + fail + " gagal (masih terpilih)" : "") + ".");
-    bulkPaint();
+  /* ---------- Dukung kami ---------- */
+  $("qrisBtn").addEventListener("click", function(){
+    var box = $("qrisBox"); box.hidden = !box.hidden;
+    this.setAttribute("aria-expanded", String(!box.hidden));
+    this.textContent = box.hidden ? "Bayar via QRIS" : "Tutup QRIS";
   });
 
   renderHistory();
